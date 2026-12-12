@@ -13,7 +13,7 @@
     "build": "vite build",
     "storybook": "storybook dev -p 1234",
     "build-storybook": "storybook build",
-    "check": "biome check --error-on-warnings . && knip",
+    "check": "biome check --error-on-warnings . && biome-baseline . --check && knip",
     "fix": "biome check --write .",
     "test": "vitest run",
     "test:watch": "vitest"

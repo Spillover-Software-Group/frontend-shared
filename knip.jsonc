@@ -17,10 +17,5 @@
   ],
   // Dead files and dependency drift only. Unused *exports* are not reported: in a library they are
   // the public API by definition, and this package deliberately exports more than it uses.
-  "include": ["files", "dependencies", "unlisted", "duplicates"],
-  "ignoreDependencies": [
-    // Its rules are named only as plugin paths in biome.jsonc, which knip's Biome plugin does not
-    // follow.
-    "@spillover/lint"
-  ]
+  "include": ["files", "dependencies", "unlisted", "duplicates"]
 }
