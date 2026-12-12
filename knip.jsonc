@@ -6,7 +6,9 @@
   "entry": [
     "src/index.js",
     "src/**/*.stories.jsx",
-    ".storybook/{main,preview}.{js,jsx}"
+    ".storybook/{main,preview}.{js,jsx}",
+    // Read by Biome to prove each lint plugin still loads and matches; nothing imports it.
+    "test/lint/canary.js"
   ],
   "project": [
     "src/**/*.{js,jsx}",
@@ -15,5 +17,10 @@
   ],
   // Dead files and dependency drift only. Unused *exports* are not reported: in a library they are
   // the public API by definition, and this package deliberately exports more than it uses.
-  "include": ["files", "dependencies", "unlisted", "duplicates"]
+  "include": ["files", "dependencies", "unlisted", "duplicates"],
+  "ignoreDependencies": [
+    // Its rules are named only as plugin paths in biome.jsonc, which knip's Biome plugin does not
+    // follow.
+    "@spillover/lint"
+  ]
 }

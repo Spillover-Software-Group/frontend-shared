@@ -50,6 +50,17 @@ fork.
 from, and it mirrors `vite.config.js`. No TypeScript is introduced: `allowJs` on, `checkJs` off.
 Add an alias to both files or to neither.
 
+The test-only rules Biome has no built-in for (the team's testing rules: raised limits, sleeps,
+fake clocks, `querySelector`, class assertions and the rest) are plugins from the `@spillover/lint`
+dev dependency, loaded in the test override of `biome.jsonc`; its README lists what each one
+flags. A plugin fails open, so `test/lint/canary.js` holds one suppressed line per rule, and the
+check fails when a rule stops matching there. Biome reads the rules from `node_modules`, so a
+checkout without them installed fails the check with "Cannot read file": run `npm install`. The
+files that broke a rule when it was turned on sit in the generated block at the end of
+`biome.jsonc`, written by `npx biome-baseline .`; `npx biome-baseline . --check` writes nothing
+and fails when the block and the code disagree. When you touch a listed file, fix the finding and
+delete its line.
+
 ## Testing
 
 Vitest + jsdom (pinned exactly at the one version every frontend package in the monorepo runs) +
