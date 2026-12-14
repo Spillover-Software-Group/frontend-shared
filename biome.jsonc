@@ -179,16 +179,63 @@
       // A `describe` block is a function and a long one is normal, so the size ceilings apply to
       // production code only. `useMaxParams` still applies: a 6-argument test helper is as hard
       // to call correctly as a 6-argument function.
+      //
+      // The test-only rules: Biome's own `noFocusedTests` and `noSkippedTests`, and the team's
+      // testing rules as plugins from the `@spillover/lint` dev dependency. A plugin fails open, so
+      // `test/lint/canary.js` holds one line each plugin flags, under a suppression that goes
+      // unused, and fails the check, when the plugin stops matching or stops loading here. A plugin
+      // that files already broke is declared in its baseline entry at the end instead.
       "includes": ["test/**", "**/*.test.js", "**/*.test.jsx"],
+      "plugins": [
+        "./node_modules/@spillover/lint/biome/no-raised-timeout.grit",
+        "./node_modules/@spillover/lint/biome/no-self-advancing-clock.grit",
+        "./node_modules/@spillover/lint/biome/focus-in-wait-for.grit",
+        "./node_modules/@spillover/lint/biome/no-mock-delay.grit",
+        "./node_modules/@spillover/lint/biome/no-not-to-throw.grit",
+        "./node_modules/@spillover/lint/biome/no-get-by-to-be-defined.grit",
+        "./node_modules/@spillover/lint/biome/no-class-assertion.grit",
+        "./node_modules/@spillover/lint/biome/no-sleep.grit",
+        "./node_modules/@spillover/lint/biome/no-console-silence-outside-test.grit",
+        "./node_modules/@spillover/lint/biome/no-unawaited-find.grit",
+        "./node_modules/@spillover/lint/biome/no-env-write.grit"
+      ],
       "linter": {
         "rules": {
           "complexity": {
             "noExcessiveCognitiveComplexity": "off",
             "noExcessiveLinesPerFunction": "off"
           },
-          "style": { "noExcessiveLinesPerFile": "off" }
+          "style": { "noExcessiveLinesPerFile": "off" },
+          "suspicious": { "noFocusedTests": "error", "noSkippedTests": "error" }
         }
       }
+    },
+    // Everything below is the baseline for a rule turned on after the code was written: the
+    // files that already broke it, one entry per rule. Never add an entry to make new code
+    // pass. When you touch a file listed here, fix the finding and delete its line.
+    {
+      "includes": [
+        "test/**",
+        "**/*.test.js",
+        "**/*.test.jsx",
+        "!test/ui/LoadingSpinner.test.jsx"
+      ],
+      "plugins": [
+        "./node_modules/@spillover/lint/biome/no-bare-fake-timers.grit"
+      ]
+    },
+    {
+      "includes": [
+        "test/**",
+        "**/*.test.js",
+        "**/*.test.jsx",
+        "!test/ai/AITextHelpers.test.jsx",
+        "!test/ui/MiniApp/Header.test.jsx",
+        "!test/ui/MiniApp/HomeScreen.test.jsx",
+        "!test/ui/MiniApp/Screen.test.jsx",
+        "!test/ui/MiniApp/index.test.jsx"
+      ],
+      "plugins": ["./node_modules/@spillover/lint/biome/no-query-selector.grit"]
     }
   ]
 }

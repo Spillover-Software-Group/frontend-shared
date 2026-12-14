@@ -6,7 +6,9 @@
   "entry": [
     "src/index.js",
     "src/**/*.stories.jsx",
-    ".storybook/{main,preview}.{js,jsx}"
+    ".storybook/{main,preview}.{js,jsx}",
+    // Read by Biome to prove each lint plugin still loads and matches; nothing imports it.
+    "test/lint/canary.js"
   ],
   "project": [
     "src/**/*.{js,jsx}",
